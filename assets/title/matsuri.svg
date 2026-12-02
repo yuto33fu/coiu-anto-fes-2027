@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="135" height="138" viewBox="-10 -9 135 138">
+  <defs><linearGradient id="letter-color" gradientUnits="userSpaceOnUse" x1="0" x2="115" y1="0" y2="0"><stop stop-color="#ff96b0"/><stop offset="1" stop-color="#ff87c7"/></linearGradient><filter id="outline" filterUnits="userSpaceOnUse" x="-10" y="-9" width="135" height="138" color-interpolation-filters="sRGB">
+    <feMorphology in="SourceAlpha" operator="dilate" radius="1.45" result="edge"/>
+    <feFlood flood-color="#401c29" result="ink"/>
+    <feComposite in="ink" in2="edge" operator="in"/>
+    <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>
+  </filter></defs>
+  <g fill="none" stroke="url(#letter-color)" stroke-linecap="round" stroke-linejoin="round" filter="url(#outline)"><path d="M37 18Q30 29 20 37M34 22L53 23Q48 44 15 59M27 36L37 43M66 21L94 19L83 38M65 25Q75 45 101 55" stroke-width="21"/><path d="M41 55Q55 57 73 54M25 73Q57 75 90 70M58 74L58 98Q52 103 45 99M35 87L23 98M81 87L94 98" stroke-width="22"/></g>
+<path d="M30 35l7 5m46-10-5 6M42 57q15 2 30-1M34 74q24 3 49-2M58 81v11" fill="none" stroke="#401c29" stroke-width="1.55" stroke-linecap="round"/>
+</svg>
