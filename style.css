@@ -20,7 +20,7 @@ nav a:hover,.details a:hover,footer a:hover{color:var(--wine);text-decoration:un
 .orbit{position:absolute;top:0;left:0;width:100%;height:100%;offset-path:ellipse(39% 36% at 50% 50%);offset-anchor:50% 50%;offset-rotate:auto;animation:swim 35s linear infinite}
 .orbit:nth-child(2){animation-delay:-17.5s;opacity:.82}
 .orbit{--koi-width:clamp(125px,19vw,288px)}
-.orbit img,.orbit:has(img[src$="koi-line-original.png"])::after{position:absolute;left:50%;top:50%;width:var(--koi-width);transform:translate(-50%,-50%);animation:sway 3.5s ease-in-out infinite}
+.orbit img,.orbit:has(img[src$="koi-stylized.png"])::after{position:absolute;left:50%;top:50%;width:var(--koi-width);transform:translate(-50%,-50%);animation:sway 3.5s ease-in-out infinite}
 .orbit:nth-child(2){--koi-width:clamp(105px,15vw,220px)}
 .paused .orbit,.paused .orbit img,.paused .orbit::after{animation-play-state:paused}
 @keyframes swim{to{offset-distance:100%}}
@@ -168,10 +168,10 @@ h1 img.custom-title{width:min(94vw,800px);height:auto;max-height:none;margin-inl
 @keyframes title-original-appear{from{visibility:hidden}to{visibility:visible}}
 @media(prefers-reduced-motion:reduce){#festival .title-pieces{display:none}}
 
-.orbit:has(img[src$="koi-line-original.png"]) img{opacity:0}
-.orbit:has(img[src$="koi-line-original.png"])::after{
+.orbit:has(img[src$="koi-stylized.png"]) img{opacity:0}
+.orbit:has(img[src$="koi-stylized.png"])::after{
   content:"";
   aspect-ratio:2172 / 724;
   background:linear-gradient(90deg,#f77b44,#ee777f 52%,#d64d8e);
-  mask:url(assets/custom/koi-line-original.png) center / contain no-repeat;
+  mask:url(assets/custom/koi-stylized.png) center / contain no-repeat;
 }
