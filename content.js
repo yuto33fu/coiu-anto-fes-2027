@@ -7,8 +7,6 @@ const festivalContent = {
     koiSmall: "assets/koi.svg",
   },
   instagramUrl: "",
-  news: [
-    { id: "festival-announcement", date: "2026-11-24", title: "CoIUあんとー祭 開催のお知らせ", description: "2027年1月23日（土）10:00〜15:30、飛騨市文化交流センターで開催します。", body: "CoIUあんとー祭を2027年1月23日（土）10:00〜15:30、飛騨市文化交流センターで開催します。企画の詳細は、決まり次第サイトでお知らせします。", href: "#about" },
-  ],
+  news: [],
   programs: [],
 };

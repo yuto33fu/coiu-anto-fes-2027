@@ -51,7 +51,11 @@ for (const item of newsItems) {
   newsList.append(row);
 }
 
-if (newsItems.length === 0 && articleId === null) {
+if (!archive && articles.length > 0) {
+  document.querySelector("#news .news-more").hidden = false;
+}
+
+if (archive && newsItems.length === 0 && articleId === null) {
   const empty = document.createElement("li");
   empty.className = "news-empty";
   empty.textContent = "お知らせは準備中です。";
