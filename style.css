@@ -202,3 +202,12 @@ h1 img.custom-title{width:min(94vw,800px);height:auto;max-height:none;margin-inl
 
 .news-waiting,.news-list .news-empty{color:#6d666a}
 .news-waiting{margin:18px 0 0}
+
+.parking{grid-column:1/-1;border-top:1px solid var(--line);padding-top:24px}
+.parking h3{font-size:clamp(20px,2.5vw,27px);margin:0}
+.parking>p{margin:4px 0 16px}
+.parking-list{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.parking-list li{border:1px solid var(--line);border-radius:10px;padding:16px 20px}
+.parking-list h4,.parking-list p{margin:0 0 4px}
+.parking-list a{color:var(--wine);font-weight:800;text-decoration:underline;text-underline-offset:.18em}
+@media(max-width:650px){.parking-list{grid-template-columns:1fr}}
