@@ -17,7 +17,7 @@ nav a:hover,.details a:hover,footer a:hover{color:var(--wine);text-decoration:un
 .hero{min-height:710px;min-height:clamp(580px,calc(100svh - 65px),880px);isolation:isolate;position:relative;display:grid;place-items:center;overflow:hidden;text-align:center;background:var(--paper)}
 .frame{position:absolute;inset:20px;border:1px solid var(--line);pointer-events:none}
 .pond{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:-1}
-.orbit{position:absolute;top:0;left:0;width:100%;height:100%;offset-path:ellipse(39% 36% at 50% 50%);offset-anchor:50% 50%;animation:swim 35s linear infinite}
+.orbit{position:absolute;top:0;left:0;width:100%;height:100%;offset-path:ellipse(39% 36% at 50% 50%);offset-anchor:50% 50%;offset-rotate:auto;animation:swim 35s linear infinite}
 .orbit:nth-child(2){animation-delay:-17.5s;opacity:.82}
 .orbit img{position:absolute;left:50%;top:50%;width:clamp(125px,19vw,288px);transform:translate(-50%,-50%);animation:sway 3.5s ease-in-out infinite}
 .orbit:nth-child(2) img{width:clamp(105px,15vw,220px)}
@@ -131,6 +131,23 @@ footer a:hover{color:var(--wine)}.footer-name{margin:0;font-weight:800}.top{flex
 [hidden]{display:none!important}
 .hero-hours{margin:10px 0 0;font:800 clamp(20px,3vw,34px)/1.2 "DM Sans",sans-serif}
 .hero-venue{margin-top:8px}
-h1 img.custom-title{width:min(100%,650px);height:auto;max-height:clamp(185px,34vw,340px);margin-inline:auto;object-fit:contain;transform:none;animation:bounce .95s both}
+h1 img.custom-title{width:min(94vw,800px);height:auto;max-height:none;margin-inline:auto;object-fit:contain;transform:none;animation:bounce .95s both}
 .custom-logo{width:clamp(24px,4vw,44px);height:44px;object-fit:contain;flex-shrink:0}
 .orbit img{aspect-ratio:260/132;object-fit:contain}
+
+.hero-subtitle{max-width:100%;margin:0 auto clamp(14px,2.3vw,26px);padding-inline:8px;font-size:clamp(19px,3.15vw,38px);font-weight:800;line-height:1.5;text-wrap:balance}
+.about-lead{max-width:36em;font-size:clamp(15px,1.65vw,20px);line-height:1.9}
+.about-lead p{margin:0}
+.about-lead p+p{margin-top:1em}
+
+.hero:has(.custom-title[src$="assets/custom/anto-title.png"]){container-type:inline-size}
+.hero-copy:has(.custom-title[src$="assets/custom/anto-title.png"]){width:100%;min-width:0}
+#festival:has(.custom-title[src$="assets/custom/anto-title.png"]){display:grid;grid-template-columns:minmax(0,1fr);margin-bottom:6px}
+.custom-title[src$="assets/custom/anto-title.png"]{
+  /* The visible lettering occupies about 80% of the PNG width. */
+  --title-width:100cqw;
+  width:var(--title-width);
+  justify-self:center;
+  margin-inline:0;
+  margin-block:calc(var(--title-width) * -.175) calc(var(--title-width) * -.2485);
+}
