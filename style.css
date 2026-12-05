@@ -140,14 +140,29 @@ h1 img.custom-title{width:min(94vw,800px);height:auto;max-height:none;margin-inl
 .about-lead p{margin:0}
 .about-lead p+p{margin-top:1em}
 
-.hero:has(.custom-title[src$="assets/custom/anto-title.png"]){container-type:inline-size}
-.hero-copy:has(.custom-title[src$="assets/custom/anto-title.png"]){width:100%;min-width:0}
-#festival:has(.custom-title[src$="assets/custom/anto-title.png"]){display:grid;grid-template-columns:minmax(0,1fr);margin-bottom:6px}
-.custom-title[src$="assets/custom/anto-title.png"]{
-  /* The visible lettering occupies about 80% of the PNG width. */
+.hero:has(.title-art){container-type:inline-size}
+.hero-copy:has(.title-art){width:100%;min-width:0}
+#festival:has(.title-art){display:grid;grid-template-columns:minmax(0,1fr);margin-bottom:6px}
+#festival .title-art{
   --title-width:100cqw;
+  display:block;
+  position:relative;
   width:var(--title-width);
   justify-self:center;
-  margin-inline:0;
   margin-block:calc(var(--title-width) * -.175) calc(var(--title-width) * -.2485);
 }
+#festival .title-art .custom-title,
+#festival .title-piece{display:block;width:100%;height:auto;margin:0;transform:none}
+#festival .title-art .custom-title{animation:none}
+#festival .title-pieces{position:absolute;inset:0;animation:title-pieces-end 1.48s steps(1,end) both}
+#festival .title-art:has(.title-pieces) .custom-title{animation:title-original-appear 1.48s steps(1,end) both}
+#festival .title-piece{position:absolute;inset:0;animation:title-hop .68s ease-out both}
+@keyframes title-hop{
+  0%,100%{transform:translateY(0)}
+  33%{transform:translateY(clamp(-38px,-4vw,-14px))}
+  62%{transform:translateY(0)}
+  78%{transform:translateY(clamp(-11px,-1.2vw,-4px))}
+}
+@keyframes title-pieces-end{to{visibility:hidden}}
+@keyframes title-original-appear{from{visibility:hidden}to{visibility:visible}}
+@media(prefers-reduced-motion:reduce){#festival .title-pieces{display:none}}
