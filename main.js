@@ -78,3 +78,15 @@ if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-mot
     observer.observe(marker);
   }
 }
+
+const festivalMessage = document.querySelector("#message");
+if ("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  festivalMessage.classList.add("message-pending");
+  const messageObserver = new IntersectionObserver(([entry]) => {
+    if (entry.isIntersecting) {
+      festivalMessage.classList.remove("message-pending");
+      messageObserver.disconnect();
+    }
+  }, { threshold: 0.24 });
+  messageObserver.observe(festivalMessage);
+}
