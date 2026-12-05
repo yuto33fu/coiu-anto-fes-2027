@@ -3,8 +3,8 @@ const festivalContent = {
   images: {
     title: "assets/custom/anto-title.png",
     logo: "assets/custom/logo.png",
-    koiLarge: "assets/koi-swim.svg?v=real",
-    koiSmall: "assets/koi-swim.svg?v=real",
+    koiLarge: "assets/custom/koi-theme.png",
+    koiSmall: "assets/custom/koi-theme.png",
   },
   instagramUrl: "",
   news: [
