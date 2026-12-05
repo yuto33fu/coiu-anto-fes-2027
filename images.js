@@ -43,12 +43,20 @@ function animateTitle(image) {
 
 const festivalTitle = document.querySelector("#festival");
 if (festivalTitle) {
-  useImage(title, (image) => {
-    image.alt = "";
-    image.className = "custom-title";
-    const isFestivalArt = new URL(image.src).pathname.endsWith("/assets/custom/anto-title.png");
-    festivalTitle.replaceChildren(isFestivalArt ? animateTitle(image) : image);
-  });
+  const initialTitle = festivalTitle.querySelector(".custom-title");
+  const titleUrl = title ? new URL(title, document.baseURI).href : initialTitle.src;
+  if (titleUrl === initialTitle.src) {
+    const hop = () => festivalTitle.replaceChildren(animateTitle(initialTitle));
+    if (initialTitle.complete && initialTitle.naturalWidth) hop();
+    else initialTitle.addEventListener("load", hop, { once: true });
+  } else {
+    useImage(title, (image) => {
+      image.alt = "";
+      image.className = "custom-title";
+      const isFestivalArt = new URL(image.src).pathname.endsWith("/assets/custom/anto-title.png");
+      festivalTitle.replaceChildren(isFestivalArt ? animateTitle(image) : image);
+    });
+  }
   for (const fish of document.querySelectorAll(".orbit img[data-koi]")) {
     const source = fish.dataset.koi === "large" ? koiLarge : koiSmall;
     useImage(source, (image) => {
