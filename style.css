@@ -83,8 +83,9 @@ footer a:hover{color:var(--wine)}.footer-name{margin:0;font-weight:800}.top{flex
 @media(max-width:650px){.bar{padding:0 4vw;min-height:56px}.brand{font-size:12px}.brand-mark{width:23px;font-size:13px}nav{gap:11px;font-size:11px}.frame{inset:12px}.hero{min-height:clamp(545px,calc(100svh - 56px),740px)}.hero-copy{padding-bottom:65px}.orbit{offset-path:ellipse(34% 33% at 50% 50%)}.about,.access{grid-template-columns:1fr}.cards{grid-template-columns:1fr}.card{display:grid;grid-template-columns:98px 1fr}.card-art{min-height:100%}.card-art svg{width:48px}.card-copy{padding:15px}.access iframe{height:280px}.pv-placeholder{min-height:220px}.motion{right:22px;bottom:24px}.scroll{bottom:26px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.orbit{offset-distance:15%}.orbit:nth-child(2){offset-distance:65%}.motion{display:none}}
 
-.site-menu{position:relative;z-index:2}
-.site-menu summary{display:grid;place-items:center;width:44px;height:44px;cursor:pointer;list-style:none;border-radius:50%;color:var(--ink)}
+.site-menu{position:fixed;top:10px;right:5vw;z-index:10}
+@media(max-width:650px){.site-menu{top:6px;right:4vw}}
+.site-menu summary{display:grid;place-items:center;width:44px;height:44px;cursor:pointer;list-style:none;border:1px solid var(--line);border-radius:50%;background:var(--paper);color:var(--ink)}
 .site-menu summary::-webkit-details-marker{display:none}
 .site-menu summary:hover,.site-menu[open] summary{background:#ffe4e3}
 .site-menu summary:focus-visible{outline:3px solid #821747;outline-offset:3px}
