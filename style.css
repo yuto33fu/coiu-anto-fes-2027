@@ -199,3 +199,6 @@ h1 img.custom-title{width:min(94vw,800px);height:auto;max-height:none;margin-inl
   .message-pending::before,.message-pending p{opacity:0}
   .message-pending p{transform:translateY(19px)}
 }
+
+.news-waiting,.news-list .news-empty{color:#6d666a}
+.news-waiting{margin:18px 0 0}

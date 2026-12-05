@@ -52,12 +52,13 @@ for (const item of newsItems) {
 }
 
 if (!archive && articles.length > 0) {
+  document.querySelector("#news .news-waiting").hidden = true;
   document.querySelector("#news .news-more").hidden = false;
 }
 
 if (archive && newsItems.length === 0 && articleId === null) {
   const empty = document.createElement("li");
   empty.className = "news-empty";
-  empty.textContent = "お知らせは準備中です。";
+  empty.textContent = "更新をお待ちください";
   newsList.append(empty);
 }
