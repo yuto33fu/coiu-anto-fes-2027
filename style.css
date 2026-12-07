@@ -200,15 +200,15 @@ h1 img.custom-title{width:min(94vw,800px);height:auto;max-height:none;margin-inl
 .festival-decor{position:absolute;inset:0;pointer-events:none;z-index:-1}
 .bunting{position:absolute;top:20px;right:20px;width:clamp(108px,18vw,220px);aspect-ratio:1}
 .bunting::before{content:"";position:absolute;inset:0;border-left:1.5px solid #9b5b69;border-bottom:1.5px solid #9b5b69;border-bottom-left-radius:100%}
-.bunting i{position:absolute;top:var(--drop);left:var(--left);width:17%;height:23%;background:var(--flag);clip-path:polygon(0 0,100% 0,49% 100%);transform:translateX(-50%) rotate(var(--tilt));transform-origin:50% 0;animation:pennant-sway var(--period) ease-in-out var(--phase) infinite}
-.bunting i:nth-child(1){--left:3.4%;--drop:25.9%;--tilt:75deg;--flag:#ffab73;--period:4s;--phase:-.4s}
-.bunting i:nth-child(2){--left:12.6%;--drop:48.5%;--tilt:61deg;--flag:#ff90b6;--period:3.5s;--phase:-1.1s}
-.bunting i:nth-child(3){--left:28.1%;--drop:69.5%;--tilt:46deg;--flag:#ffd0a3;--period:4.2s;--phase:-1.8s}
-.bunting i:nth-child(4){--left:48.5%;--drop:85.7%;--tilt:31deg;--flag:#ff9b8c;--period:3.8s;--phase:-2.4s}
-.bunting i:nth-child(5){--left:73.8%;--drop:96.6%;--tilt:15deg;--flag:#f6a6c8;--period:4.1s;--phase:-3s}
+.bunting i{position:absolute;top:var(--drop);left:var(--left);width:17%;aspect-ratio:2 / 1.7320508;background:var(--flag);clip-path:polygon(0 0,100% 0,50% 100%);transform:translateX(-50%);transform-origin:50% 0;animation:pennant-sway var(--period) ease-in-out var(--phase) infinite}
+.bunting i:nth-child(1){--left:3.4%;--drop:25.9%;--flag:#ffab73;--period:4s;--phase:-.4s}
+.bunting i:nth-child(2){--left:12.6%;--drop:48.5%;--flag:#ff90b6;--period:3.5s;--phase:-1.1s}
+.bunting i:nth-child(3){--left:28.1%;--drop:69.5%;--flag:#ffd0a3;--period:4.2s;--phase:-1.8s}
+.bunting i:nth-child(4){--left:48.5%;--drop:85.7%;--flag:#ff9b8c;--period:3.8s;--phase:-2.4s}
+.bunting i:nth-child(5){--left:73.8%;--drop:96.6%;--flag:#f6a6c8;--period:4.1s;--phase:-3s}
 @keyframes pennant-sway{
-  0%,100%{transform:translateX(-50%) rotate(var(--tilt)) skewX(-4deg)}
-  50%{transform:translateX(-50%) rotate(var(--tilt)) skewX(7deg) scaleX(.9)}
+  0%,100%{transform:translateX(-50%) rotate(-6deg)}
+  50%{transform:translateX(-50%) rotate(6deg)}
 }
 .balloons{position:absolute;left:4vw;top:18%;width:clamp(110px,16vw,225px);height:180px}
 .balloon{position:absolute;left:var(--left);top:var(--top);width:var(--size);aspect-ratio:.77;border:1px solid #ba697c;border-radius:50% 50% 49% 49% / 44% 44% 56% 56%;background:radial-gradient(ellipse at 32% 27%,#fff9 0%,transparent 40%),var(--balloon);animation:balloon-float var(--period) ease-in-out var(--phase) infinite;transform-origin:50% 95%}
