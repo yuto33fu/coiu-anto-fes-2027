@@ -18,8 +18,10 @@
 | --- | --- | --- |
 | `title` | トップの祭名。2段組で使う場合は1枚の画像にまとめます。 | `assets/custom/title.png` |
 | `logo` | ヘッダーの仮マーク | `assets/custom/logo.svg` |
+| `koiLarge` | 泳ぐ大きい鯉 | `assets/custom/koi-large.png` |
+| `koiSmall` | 泳ぐ小さい鯉 | `assets/custom/koi-small.png` |
 
-空欄のときは現在のデザインを表示します。タイトル画像は画像全体が弾む演出になります。
+空欄のときは現在のデザインを表示します。タイトル画像は画像全体が弾む演出になります。鯉画像は従来の軌道で泳ぎます。
 
 ## PVと企画紹介を追加する
 

@@ -13,11 +13,11 @@ document.addEventListener("keydown", (event) => {
 });
 
 const motion = document.querySelector(".motion");
-const decor = document.querySelector(".festival-decor");
+const pond = document.querySelector(".pond");
 motion.addEventListener("click", () => {
-  const paused = decor.classList.toggle("paused");
+  const paused = pond.classList.toggle("paused");
   motion.setAttribute("aria-pressed", String(paused));
-  motion.setAttribute("aria-label", paused ? "飾りの動きを再開" : "飾りの動きを一時停止");
+  motion.setAttribute("aria-label", paused ? "鯉と波紋の動きを再開" : "鯉と波紋の動きを一時停止");
   motion.textContent = paused ? "▷" : "Ⅱ";
 });
 
