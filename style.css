@@ -222,18 +222,20 @@ h1 img.custom-title{width:min(94vw,800px);height:auto;max-height:none;margin-inl
 .koi-dive{position:absolute;bottom:17%;width:clamp(65px,13vw,183px);aspect-ratio:260 / 132;--koi-delay:.65s;--start-angle:-18deg;--end-angle:342deg}
 .koi-dive-large{right:5%}
 .koi-dive-small{left:6%;bottom:13%;width:clamp(58px,10vw,140px);--koi-delay:1.12s;--start-angle:156deg;--end-angle:516deg}
-.koi-dive img{display:block;width:100%;height:auto;transform:rotate(var(--start-angle));animation:koi-turn-and-dive 3.25s linear var(--koi-delay) both}
-.koi-dive::after{content:"";position:absolute;left:22%;right:22%;top:32%;height:44%;border:1px solid #dc86aa;border-radius:50%;box-shadow:0 0 0 6px #f8bcce76,0 0 0 13px #ffd1d94a;opacity:0;animation:koi-dive-ripple 1.18s ease-out calc(var(--koi-delay) + 2.52s) both}
+.koi-dive img{display:block;width:100%;height:auto;transform:rotate(var(--start-angle));animation:koi-turn-and-dive 12s linear var(--koi-delay) infinite both}
+.koi-dive::after{content:"";position:absolute;left:22%;right:22%;top:32%;height:44%;border:1px solid #dc86aa;border-radius:50%;box-shadow:0 0 0 6px #f8bcce76,0 0 0 13px #ffd1d94a;opacity:0;animation:koi-dive-ripple 12s ease-out var(--koi-delay) infinite both}
 @keyframes koi-turn-and-dive{
-  0%,10%{transform:rotate(var(--start-angle));opacity:1}
-  71%{transform:rotate(var(--end-angle));opacity:1}
-  78%{transform:rotate(var(--end-angle)) translateX(4%);opacity:1}
-  100%{transform:rotate(var(--end-angle)) translateX(28%) scale(.16);opacity:0}
+  0%,3%{transform:rotate(var(--start-angle));opacity:1}
+  19%{transform:rotate(var(--end-angle));opacity:1}
+  21%{transform:rotate(var(--end-angle)) translateX(4%);opacity:1}
+  27%,72%{transform:rotate(var(--end-angle)) translateX(28%) scale(.16);opacity:0}
+  73%{transform:rotate(var(--start-angle)) scale(.55);opacity:0}
+  83%,100%{transform:rotate(var(--start-angle));opacity:1}
 }
 @keyframes koi-dive-ripple{
-  0%{transform:scale(.18);opacity:0}
-  21%{opacity:.85}
-  100%{transform:scale(1.55);opacity:0}
+  0%,21%{transform:scale(.18);opacity:0}
+  23%{opacity:.85}
+  33%,100%{transform:scale(1.55);opacity:0}
 }
 .paused .balloon,.paused .pennant,.paused .koi-dive img,.paused .koi-dive::after{animation-play-state:paused}
 @media(max-width:650px){
