@@ -239,7 +239,7 @@ h1 img.custom-title{width:min(94vw,800px);height:auto;max-height:none;margin-inl
 .flyer-decor .balloons{left:3%;top:15%;width:clamp(100px,15vw,195px)}
 .flyer-decor .balloon:nth-child(1){--balloon:#a1e7e2;--left:1%;--top:64px}
 .flyer-decor .balloon:nth-child(2){--balloon:#ffa8bd;--left:32%;--top:4px}
-.flyer-opening .paused .balloon,.flyer-opening .paused .pennant{animation-play-state:paused}
+.flyer-opening.paused .balloon,.flyer-opening.paused .pennant{animation-play-state:paused}
 .flyer-koi{position:absolute;right:3%;bottom:11%;width:clamp(65px,14vw,170px);aspect-ratio:1;display:block;background:linear-gradient(140deg,#ffac55 22%,#ff92ce 76%);mask:url(assets/custom/flyer-koi.png) center / contain no-repeat;transform:rotate(-25deg)}
 .flyer-opening .festival-message{background:#fff;border-radius:0 0 24px 24px;overflow:hidden;color:var(--flyer-ink)}
 .flyer-opening .festival-message::before{border-radius:inherit;background:radial-gradient(ellipse at 50% 90%,#fff1f6 0%,transparent 74%)}
