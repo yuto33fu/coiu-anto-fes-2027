@@ -1,4 +1,4 @@
-const { title, logo } = festivalContent.images;
+const { title, logo, flyer } = festivalContent.images;
 
 function useImage(source, apply) {
   if (!source) return;
@@ -66,3 +66,12 @@ useImage(logo, (image) => {
     mark.replaceWith(image.cloneNode());
   }
 });
+
+const flyerPaper = document.querySelector(".flyer-paper");
+if (flyerPaper) {
+  useImage(flyer, (image) => {
+    image.alt = "CoIUあんとー祭の開催案内チラシ";
+    image.className = "flyer-image";
+    flyerPaper.replaceChildren(image);
+  });
+}

@@ -36,6 +36,10 @@ programs: [
 
 `icon` には `booth`、`exhibition`、`stage` を指定できます。
 
+## チラシ
+
+A4縦の画像を `assets/custom/` に入れ、`content.js` の `images.flyer` に画像パスを設定します。空欄の場合はピンクのサンプルが表示されます。
+
 ## お知らせ
 
 `content.js` の `news` に追加します。日付は `YYYY-MM-DD`、記事ごとに固有の `id` を設定します。記事タイトルを押すと、本文が別タブで開きます。
