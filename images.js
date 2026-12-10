@@ -72,6 +72,50 @@ if (flyerPaper) {
   useImage(flyer, (image) => {
     image.alt = "CoIUあんとー祭の開催案内チラシ";
     image.className = "flyer-image";
-    flyerPaper.replaceChildren(image);
+    const dialog = document.querySelector(".flyer-dialog");
+    const zoomLink = document.createElement("a");
+    zoomLink.className = "flyer-open";
+    zoomLink.href = image.src;
+    zoomLink.target = "_blank";
+    zoomLink.rel = "noopener";
+    zoomLink.setAttribute("aria-label", "開催案内チラシを拡大して見る");
+    zoomLink.append(image);
+    const hint = document.createElement("span");
+    hint.className = "flyer-open-hint";
+    hint.textContent = "拡大して見る ＋";
+    hint.setAttribute("aria-hidden", "true");
+    zoomLink.append(hint);
+    flyerPaper.replaceChildren(zoomLink);
+
+    if (typeof dialog?.showModal !== "function") return;
+    zoomLink.setAttribute("aria-haspopup", "dialog");
+    const viewport = dialog.querySelector(".flyer-dialog-scroll");
+    const toggle = dialog.querySelector(".flyer-zoom-toggle");
+    const enlarged = image.cloneNode();
+    enlarged.className = "flyer-enlarged-image";
+    viewport.append(enlarged);
+
+    function setZoom(zoomed) {
+      viewport.classList.toggle("is-zoomed", zoomed);
+      toggle.setAttribute("aria-pressed", String(zoomed));
+      toggle.textContent = zoomed ? "全体幅に戻す" : "さらに拡大";
+    }
+
+    zoomLink.addEventListener("click", (event) => {
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      dialog.showModal();
+    });
+    toggle.addEventListener("click", () => {
+      setZoom(!viewport.classList.contains("is-zoomed"));
+    });
+    dialog.addEventListener("click", (event) => {
+      if (event.target === dialog) dialog.close();
+    });
+    dialog.addEventListener("close", () => {
+      setZoom(false);
+      viewport.scrollTo(0, 0);
+      zoomLink.focus({ preventScroll: true });
+    });
   });
 }

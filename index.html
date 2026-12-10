@@ -6,9 +6,9 @@
 <meta name="description" content="CoIUあんとー祭。2027年1月23日（土）10:00〜15:30、飛騨市文化交流センターで開催。">
 <title>CoIUあんとー祭｜2027.01.23</title>
 <link rel="icon" href="assets/anto-favicon.png" type="image/png" sizes="64x64">
-<link rel="stylesheet" href="style.css?v=flyer-800">
+<link rel="stylesheet" href="style.css?v=flyer-zoom">
 <script src="content.js?v=flyer-final" defer></script>
-<script src="images.js?v=flyer-sample" defer></script>
+<script src="images.js?v=flyer-zoom" defer></script>
 <script src="main.js?v=koi-dive" defer></script>
 <script src="news.js?v=news-waiting" defer></script>
 </head>
@@ -71,6 +71,13 @@
 </section>
 <section id="flyer" class="section flyer" aria-label="チラシ">
 <div class="flyer-paper"><p class="flyer-sample">サンプル</p></div>
+<dialog class="flyer-dialog" aria-label="拡大したチラシ">
+  <div class="flyer-dialog-controls">
+    <button type="button" class="flyer-zoom-toggle" aria-pressed="false">さらに拡大</button>
+    <form method="dialog"><button type="submit" autofocus>閉じる</button></form>
+  </div>
+  <div class="flyer-dialog-scroll" tabindex="0" role="region" aria-label="チラシ画像"></div>
+</dialog>
 </section>
 <section id="news" class="section news" aria-labelledby="news-title" data-line-edge="bottom">
 <div class="section-head"><p class="eyebrow">NEWS</p><h2 id="news-title">お知らせ</h2></div>
