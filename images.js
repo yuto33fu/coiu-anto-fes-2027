@@ -78,11 +78,11 @@ if (flyerPaper) {
     zoomLink.href = image.src;
     zoomLink.target = "_blank";
     zoomLink.rel = "noopener";
-    zoomLink.setAttribute("aria-label", "開催案内チラシを拡大して見る");
+    zoomLink.setAttribute("aria-label", "開催案内チラシを全体表示する");
     zoomLink.append(image);
     const hint = document.createElement("span");
     hint.className = "flyer-open-hint";
-    hint.textContent = "拡大して見る ＋";
+    hint.textContent = "全体を見る ↗";
     hint.setAttribute("aria-hidden", "true");
     zoomLink.append(hint);
     flyerPaper.replaceChildren(zoomLink);
@@ -90,15 +90,57 @@ if (flyerPaper) {
     if (typeof dialog?.showModal !== "function") return;
     zoomLink.setAttribute("aria-haspopup", "dialog");
     const viewport = dialog.querySelector(".flyer-dialog-scroll");
-    const toggle = dialog.querySelector(".flyer-zoom-toggle");
     const enlarged = image.cloneNode();
     enlarged.className = "flyer-enlarged-image";
     viewport.append(enlarged);
 
-    function setZoom(zoomed) {
-      viewport.classList.toggle("is-zoomed", zoomed);
-      toggle.setAttribute("aria-pressed", String(zoomed));
-      toggle.textContent = zoomed ? "全体幅に戻す" : "さらに拡大";
+    const fingers = new Map();
+    let scale = 1;
+    let x = 0;
+    let y = 0;
+    const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
+
+    function render() {
+      const fit = Math.min(viewport.clientWidth / image.naturalWidth, viewport.clientHeight / image.naturalHeight);
+      const maxX = Math.max(0, (image.naturalWidth * fit * scale - viewport.clientWidth) / 2);
+      const maxY = Math.max(0, (image.naturalHeight * fit * scale - viewport.clientHeight) / 2);
+      x = clamp(x, -maxX, maxX);
+      y = clamp(y, -maxY, maxY);
+      enlarged.style.transform = `translate(${x}px,${y}px) scale(${scale})`;
+    }
+
+    viewport.addEventListener("pointerdown", (event) => {
+      if (event.pointerType !== "touch" || fingers.size >= 2) return;
+      viewport.setPointerCapture(event.pointerId);
+      fingers.set(event.pointerId, [event.clientX, event.clientY]);
+    });
+
+    viewport.addEventListener("pointermove", (event) => {
+      if (!fingers.has(event.pointerId)) return;
+      const previous = [...fingers.values()];
+      fingers.set(event.pointerId, [event.clientX, event.clientY]);
+      const current = [...fingers.values()];
+      if (current.length === 2) {
+        const before = Math.hypot(previous[0][0] - previous[1][0], previous[0][1] - previous[1][1]);
+        const after = Math.hypot(current[0][0] - current[1][0], current[0][1] - current[1][1]);
+        if (before === 0) return;
+        const rect = viewport.getBoundingClientRect();
+        const fromX = (previous[0][0] + previous[1][0]) / 2 - rect.left - rect.width / 2;
+        const fromY = (previous[0][1] + previous[1][1]) / 2 - rect.top - rect.height / 2;
+        const toX = (current[0][0] + current[1][0]) / 2 - rect.left - rect.width / 2;
+        const toY = (current[0][1] + current[1][1]) / 2 - rect.top - rect.height / 2;
+        const next = clamp(scale * after / before, 1, 4);
+        x = toX - (fromX - x) * next / scale;
+        y = toY - (fromY - y) * next / scale;
+        scale = next;
+      } else {
+        x += current[0][0] - previous[0][0];
+        y += current[0][1] - previous[0][1];
+      }
+      render();
+    });
+    for (const type of ["pointerup", "pointercancel", "lostpointercapture"]) {
+      viewport.addEventListener(type, (event) => fingers.delete(event.pointerId));
     }
 
     zoomLink.addEventListener("click", (event) => {
@@ -106,15 +148,15 @@ if (flyerPaper) {
       event.preventDefault();
       dialog.showModal();
     });
-    toggle.addEventListener("click", () => {
-      setZoom(!viewport.classList.contains("is-zoomed"));
-    });
     dialog.addEventListener("click", (event) => {
       if (event.target === dialog) dialog.close();
     });
     dialog.addEventListener("close", () => {
-      setZoom(false);
-      viewport.scrollTo(0, 0);
+      fingers.clear();
+      scale = 1;
+      x = 0;
+      y = 0;
+      enlarged.style.transform = "";
       zoomLink.focus({ preventScroll: true });
     });
   });
