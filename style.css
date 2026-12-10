@@ -253,7 +253,7 @@ footer a[href^="mailto:"]{overflow-wrap:anywhere}
 .flyer-dialog::backdrop{background:#0009}
 html:has(.flyer-dialog[open]){overflow:hidden}
 .flyer-dialog-controls{display:flex;justify-content:flex-end;gap:8px;padding:9px;border-bottom:1px solid #ffffff29}
-.flyer-dialog-controls button{min-height:44px;padding:6px 12px;border:1px solid #ffffff44;border-radius:8px;background:#ffffff20;color:#fff;font:700 15px/1.3 "Noto Sans JP",sans-serif;cursor:pointer}
+.flyer-dialog-controls button{min-width:44px;min-height:44px;padding:6px 12px;border:1px solid #ffffff44;border-radius:8px;background:#ffffff20;color:#fff;font:700 25px/1 "Noto Sans JP",sans-serif;cursor:pointer}
 .flyer-dialog-controls button:hover{background:#ffffff36}
 .flyer-dialog-controls button:focus-visible{outline-color:#fff}
 .flyer-dialog-scroll{display:grid;place-items:center;overflow:hidden;height:min(1150px,calc(100dvh - 86px));touch-action:none;overscroll-behavior:contain}
