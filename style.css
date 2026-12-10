@@ -230,7 +230,7 @@ h1 img.custom-title{width:min(94vw,800px);height:auto;max-height:none;margin-inl
 }
 
 .flyer{display:grid;justify-items:center;text-align:center;gap:22px;padding-bottom:clamp(38px,6vw,80px)}
-.flyer-paper{width:min(100%,400px);aspect-ratio:210 / 297;overflow:hidden;display:grid;place-items:center;background:#fbc6da;border:1px solid #efadca;border-radius:5px;color:#8c2751}
+.flyer-paper{width:min(100%,800px);aspect-ratio:210 / 297;overflow:hidden;display:grid;place-items:center;background:#fbc6da;border:1px solid #efadca;border-radius:5px;color:#8c2751}
 .flyer-sample{margin:0;font-size:clamp(35px,6vw,64px);line-height:1.15;font-weight:900}
 .flyer-image{display:block;width:100%;height:100%;object-fit:contain;background:var(--paper)}
 
