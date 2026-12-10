@@ -106,11 +106,12 @@ if (flyerPaper) {
       const maxY = Math.max(0, (image.naturalHeight * fit * scale - viewport.clientHeight) / 2);
       x = clamp(x, -maxX, maxX);
       y = clamp(y, -maxY, maxY);
+      viewport.classList.toggle("is-zoomed", scale > 1);
       enlarged.style.transform = `translate(${x}px,${y}px) scale(${scale})`;
     }
 
     viewport.addEventListener("pointerdown", (event) => {
-      if (event.pointerType !== "touch" || fingers.size >= 2) return;
+      if (fingers.size >= 2 || (event.pointerType !== "touch" && (event.button !== 0 || scale === 1))) return;
       viewport.setPointerCapture(event.pointerId);
       fingers.set(event.pointerId, [event.clientX, event.clientY]);
     });
@@ -143,6 +144,20 @@ if (flyerPaper) {
       viewport.addEventListener(type, (event) => fingers.delete(event.pointerId));
     }
 
+    viewport.addEventListener("dblclick", (event) => {
+      event.preventDefault();
+      if (scale > 1) {
+        scale = 1;
+        x = y = 0;
+      } else {
+        const rect = viewport.getBoundingClientRect();
+        scale = 2.25;
+        x = (event.clientX - rect.left - rect.width / 2) * (1 - scale);
+        y = (event.clientY - rect.top - rect.height / 2) * (1 - scale);
+      }
+      render();
+    });
+
     zoomLink.addEventListener("click", (event) => {
       if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
       event.preventDefault();
@@ -156,6 +171,7 @@ if (flyerPaper) {
       scale = 1;
       x = 0;
       y = 0;
+      viewport.classList.remove("is-zoomed");
       enlarged.style.transform = "";
       zoomLink.focus({ preventScroll: true });
     });

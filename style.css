@@ -248,13 +248,16 @@ footer a[href^="mailto:"]{overflow-wrap:anywhere}
 .flyer-open{position:relative;display:block;width:100%;height:100%;cursor:zoom-in}
 .flyer-open:focus-visible{outline-offset:-4px}
 .flyer-open-hint{position:absolute;right:12px;bottom:12px;padding:5px 12px;border:1px solid var(--line);border-radius:99px;background:var(--paper);color:var(--ink);font-size:14px;font-weight:800}
-.flyer-dialog{padding:0;border:1px solid #ffffff29;border-radius:12px;width:min(1120px,calc(100vw - 20px));max-width:none;max-height:calc(100dvh - 20px);color:#fff;background:#0008;overflow:hidden}
+.flyer-dialog{padding:0;border:0;border-radius:12px;width:min(1120px,calc(100vw - 20px));max-width:none;max-height:calc(100dvh - 20px);color:#fff;background:#0008;overflow:hidden}
 .flyer-dialog[open]{display:flex;flex-direction:column}
 .flyer-dialog::backdrop{background:#0009}
 html:has(.flyer-dialog[open]){overflow:hidden}
-.flyer-dialog-controls{display:flex;justify-content:flex-end;gap:8px;padding:9px;border-bottom:1px solid #ffffff29}
-.flyer-dialog-controls button{min-width:44px;min-height:44px;padding:6px 12px;border:1px solid #ffffff44;border-radius:8px;background:#ffffff20;color:#fff;font:700 25px/1 "Noto Sans JP",sans-serif;cursor:pointer}
-.flyer-dialog-controls button:hover{background:#ffffff36}
+.flyer-dialog-controls{display:flex;justify-content:flex-end;padding:9px}
+.flyer-dialog-controls button{min-width:44px;min-height:44px;padding:6px 12px;border:0;background:transparent;color:#fff;font:700 25px/1 "Noto Sans JP",sans-serif;cursor:pointer}
+.flyer-dialog-controls button:hover{opacity:.75}
 .flyer-dialog-controls button:focus-visible{outline-color:#fff}
-.flyer-dialog-scroll{display:grid;place-items:center;overflow:hidden;height:min(1150px,calc(100dvh - 86px));touch-action:none;overscroll-behavior:contain}
+.flyer-dialog-scroll{display:grid;place-items:center;overflow:hidden;height:min(1150px,calc(100dvh - 86px));touch-action:none;overscroll-behavior:contain;cursor:zoom-in;user-select:none}
 .flyer-enlarged-image{display:block;width:100%;height:100%;min-height:0;object-fit:contain;pointer-events:none}
+
+.flyer-dialog-scroll.is-zoomed{cursor:grab}
+.flyer-dialog-scroll.is-zoomed:active{cursor:grabbing}
