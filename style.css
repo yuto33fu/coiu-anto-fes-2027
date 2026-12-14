@@ -37,6 +37,7 @@ h1 i:nth-child(even){--tilt:4deg}
 h1 i:nth-child(2){--order:1}h1 i:nth-child(3){--order:2}h1 i:nth-child(4){--order:3}h1 i:nth-child(5){--order:4}
 .japanese i{animation-delay:calc(190ms + var(--order,0) * 90ms)}
 @keyframes bounce{0%{opacity:0;transform:translateY(-65%) scale(.8) rotate(-7deg)}42%{opacity:1;transform:translateY(4%) scaleY(.93)}62%{transform:translateY(-18%)}80%{transform:translateY(2%)}90%{transform:translateY(-5%)}100%{transform:none}}
+.hero-debut{display:table;margin:0 auto 10px;padding:3px .9em;border-radius:999px;background:#ffe3eb;color:#762344;font-size:clamp(13px,1.6vw,17px);font-weight:800;letter-spacing:.1em}
 .hero-date{display:flex;justify-content:center;align-items:center;gap:10px;font:900 clamp(30px,4.5vw,57px)/1 "DM Sans",sans-serif;letter-spacing:-.055em}
 .hero-date span{border:1px solid var(--ink);border-radius:999px;padding:5px 8px;font-size:12px;letter-spacing:.09em}
 .hero-venue{font-weight:800;letter-spacing:.14em;margin:12px 0 0}
